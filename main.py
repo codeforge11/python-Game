@@ -1,3 +1,4 @@
+import asyncio
 import pygame
 
 from bird import Bird
@@ -142,16 +143,17 @@ class GameWindow:
 
         pygame.display.flip()
 
-    def run(self):
+    async def run(self):
         running = True
         while running:
             dt = min(self.clock.tick(60) / 1000, 0.05)
             running = self._handle_events()
             self._update(dt)
             self._draw()
+            await asyncio.sleep(0)
 
         pygame.quit()
 
 
 if __name__ == "__main__":
-    GameWindow().run()
+    asyncio.run(GameWindow().run())
